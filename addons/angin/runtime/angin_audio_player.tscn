@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b20vsee7yaxw1"]
+
+[ext_resource type="Script" uid="uid://wo0u6ejslp2c" path="res://addons/angin/runtime/angin_audio_player.gd" id="1_gy7mr"]
+[ext_resource type="Script" uid="uid://rr5e1juwxqv1" path="res://addons/angin/runtime/angin_audio_progressbar.gd" id="2_8uw64"]
+
+[node name="ANginAudioPlayer" type="HBoxContainer" unique_id=1119989952 node_paths=PackedStringArray("progressbar", "button_skip", "button_replay")]
+size_flags_horizontal = 3
+script = ExtResource("1_gy7mr")
+progressbar = NodePath("ANginAudioProgressBar")
+button_skip = NodePath("Skip")
+button_replay = NodePath("Replay")
+
+[node name="ANginAudioProgressBar" type="ProgressBar" parent="." unique_id=48475984]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+max_value = 1.0
+show_percentage = false
+script = ExtResource("2_8uw64")
+
+[node name="Skip" type="Button" parent="." unique_id=1806641279]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "SKIP"
+
+[node name="Replay" type="Button" parent="." unique_id=670555566]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "REPLAY"

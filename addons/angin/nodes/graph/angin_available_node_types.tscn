@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dda0lnv0xit4e"]
+
+[ext_resource type="Script" uid="uid://dopd2cu7c3xkj" path="res://addons/angin/nodes/graph/angin_available_node_types.gd" id="1_rpee5"]
+
+[node name="ANginAvailableNodeTypes" type="VBoxContainer" unique_id=1484961093 node_paths=PackedStringArray("h2", "tree")]
+offset_right = 16.0
+offset_bottom = 44.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_rpee5")
+h2 = NodePath("H2")
+tree = NodePath("NodeTypeTree")
+
+[node name="H2" type="Label" parent="." unique_id=2046953980]
+layout_mode = 2
+
+[node name="NodeTypeTree" type="Tree" parent="." unique_id=127921572]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 3
+column_titles_visible = true
+hide_root = true

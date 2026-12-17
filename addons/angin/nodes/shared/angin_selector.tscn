@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://dp3krow7d8sb"]
+
+[ext_resource type="Script" uid="uid://cfidd6kd7yjgt" path="res://addons/angin/nodes/shared/angin_selector.gd" id="1_2u0aa"]
+
+[sub_resource type="DPITexture" id="DPITexture_2u0aa"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#e0e0e0\" d=\"m14.564 2-2.244.328.818 1.9 1.715-.25zm-4.223.615-1.978.29.818 1.902 1.979-.29zm-3.959.578-1.978.29.818 1.902 1.979-.29zm-3.957.578-1.714.25L1 6l2.244-.328zM1 7v6a2 2 0 0 0 2 2h12V7z\"/></svg>
+"
+color_map = {
+Color(1, 0.37254903, 0.37254903, 1): Color(1, 0.47, 0.42, 1),
+Color(0.37254903, 1, 0.5921569, 1): Color(0.45, 0.95, 0.5, 1),
+Color(1, 0.8666667, 0.39607844, 1): Color(1, 0.87, 0.4, 1)
+}
+
+[sub_resource type="DPITexture" id="DPITexture_dmvrk"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#e0e0e0\" d=\"m5 1v1h-4v2h14v-2h-4v-1zm-3 4v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8zm1 2h2v6h-2zm4 0h2v6h-2zm4 0h2v6h-2z\"/></svg>
+"
+color_map = {
+Color(1, 0.37254903, 0.37254903, 1): Color(1, 0.47, 0.42, 1),
+Color(0.37254903, 1, 0.5921569, 1): Color(0.45, 0.95, 0.5, 1),
+Color(1, 0.8666667, 0.39607844, 1): Color(1, 0.87, 0.4, 1)
+}
+
+[node name="ANginSelector" type="HBoxContainer" node_paths=PackedStringArray("select", "remove")]
+script = ExtResource("1_2u0aa")
+select = NodePath("Select")
+remove = NodePath("Remove")
+
+[node name="Select" type="Button" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = SubResource("DPITexture_2u0aa")
+
+[node name="Remove" type="Button" parent="."]
+visible = false
+layout_mode = 2
+icon = SubResource("DPITexture_dmvrk")

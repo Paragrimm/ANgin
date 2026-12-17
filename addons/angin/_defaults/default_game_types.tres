@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="ANginGameTypesConfig" format=3 uid="uid://b6jo4eihphtvr"]
+
+[ext_resource type="Script" uid="uid://dq2ek0xv7pd4u" path="res://addons/angin/definitions/game/angin_game_types_config.gd" id="1_ntd3g"]
+[ext_resource type="Script" uid="uid://bxhxwfndre6xg" path="res://addons/angin/definitions/game/angin_game_type_config.gd" id="2_bhux4"]
+[ext_resource type="Script" uid="uid://dfxbysgnjta6r" path="res://addons/angin/definitions/game/angin_first_person_definition.gd" id="3_xby8x"]
+[ext_resource type="Texture2D" uid="uid://dy7bxyg6u461g" path="res://addons/angin/_assets/FirstPerson2D_64x64.png" id="4_ri50t"]
+[ext_resource type="Texture2D" uid="uid://7qhtbpirudyp" path="res://addons/angin/_assets/FP_2D.svg" id="5_bp45t"]
+[ext_resource type="Texture2D" uid="uid://boithvd64i2rp" path="res://addons/angin/_assets/FirstPerson3D_64x64.png" id="6_oxwpb"]
+[ext_resource type="Texture2D" uid="uid://dp2pcsg4m14br" path="res://addons/angin/_assets/FP_3D.svg" id="7_30x87"]
+[ext_resource type="Texture2D" uid="uid://b8f2r5m72rxem" path="res://addons/angin/_assets/PnC2D_64x64.png" id="8_hi1cq"]
+[ext_resource type="Texture2D" uid="uid://3mhohs4cehk6" path="res://addons/angin/_assets/PnC_2D.svg" id="9_rrm3l"]
+[ext_resource type="Texture2D" uid="uid://b1qjbbxppmpfo" path="res://addons/angin/_assets/PnC3D_64x64.png" id="10_67jxq"]
+[ext_resource type="Texture2D" uid="uid://d2syfpvjyr7i7" path="res://addons/angin/_assets/PnC_3D.svg" id="11_t6u2w"]
+[ext_resource type="Script" uid="uid://baw3tsttp04uc" path="res://addons/angin/definitions/game/angin_visual_novel_definition.gd" id="12_eqxfe"]
+[ext_resource type="Texture2D" uid="uid://yxvc1acuqenk" path="res://addons/angin/_assets/VisualNovel_64x64.png" id="13_kcdvl"]
+[ext_resource type="Texture2D" uid="uid://b7772ynly545w" path="res://addons/angin/_assets/VN.svg" id="14_bdaw8"]
+
+[sub_resource type="Resource" id="Resource_uh3wm"]
+script = ExtResource("2_bhux4")
+id = &"first_person_2d"
+label = "First Person 2D"
+icon_png = ExtResource("4_ri50t")
+icon_svg = ExtResource("5_bp45t")
+definition_script = ExtResource("3_xby8x")
+
+[sub_resource type="Resource" id="Resource_u4d51"]
+script = ExtResource("2_bhux4")
+id = &"first_person_3d"
+label = "First Person 3D"
+icon_png = ExtResource("6_oxwpb")
+icon_svg = ExtResource("7_30x87")
+
+[sub_resource type="Resource" id="Resource_qur21"]
+script = ExtResource("2_bhux4")
+id = &"point_and_click_2d"
+label = "Point & Click 2D"
+icon_png = ExtResource("8_hi1cq")
+icon_svg = ExtResource("9_rrm3l")
+
+[sub_resource type="Resource" id="Resource_5q6ww"]
+script = ExtResource("2_bhux4")
+id = &"point_and_click_3d"
+label = "Point & Click 3D"
+icon_png = ExtResource("10_67jxq")
+icon_svg = ExtResource("11_t6u2w")
+
+[sub_resource type="Resource" id="Resource_7pj8x"]
+script = ExtResource("2_bhux4")
+id = &"action_adventure_2d"
+label = "Action Adventure 2D"
+
+[sub_resource type="Resource" id="Resource_fvthr"]
+script = ExtResource("2_bhux4")
+id = &"action_adventure_3d"
+label = "Action Adventure 3D"
+
+[sub_resource type="Resource" id="Resource_q0abp"]
+script = ExtResource("2_bhux4")
+id = &"visual_novel_2d"
+label = "Visual Novel 2D"
+icon_png = ExtResource("13_kcdvl")
+icon_svg = ExtResource("14_bdaw8")
+definition_script = ExtResource("12_eqxfe")
+
+[resource]
+script = ExtResource("1_ntd3g")
+types = Array[ExtResource("2_bhux4")]([SubResource("Resource_uh3wm"), SubResource("Resource_u4d51"), SubResource("Resource_qur21"), SubResource("Resource_5q6ww"), SubResource("Resource_7pj8x"), SubResource("Resource_fvthr"), SubResource("Resource_q0abp")])

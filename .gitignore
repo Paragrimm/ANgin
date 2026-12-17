@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Dialogic is a separate, optional dependency
+addons/dialogic/
+
+# Export secrets
+export_credentials.cfg

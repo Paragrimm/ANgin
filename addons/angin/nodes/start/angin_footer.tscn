@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c37m17nh0wmip"]
+
+[ext_resource type="Script" uid="uid://dttfbst88suxd" path="res://addons/angin/nodes/start/angin_footer.gd" id="1_ktl6m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ktl6m"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.2509804)
+
+[node name="Footer" type="PanelContainer" unique_id=1421807966 node_paths=PackedStringArray("container", "container_right")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ktl6m")
+script = ExtResource("1_ktl6m")
+container = NodePath("HBoxContainer/Left")
+container_right = NodePath("HBoxContainer/Right")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=740666973]
+layout_mode = 2
+
+[node name="Left" type="HBoxContainer" parent="HBoxContainer" unique_id=1674703530]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Right" type="HBoxContainer" parent="HBoxContainer" unique_id=598040831]
+layout_mode = 2

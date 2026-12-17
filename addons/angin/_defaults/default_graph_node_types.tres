@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="ANginGraphNodeTypesDefinition" format=3 uid="uid://buo3p6crynsu6"]
+
+[ext_resource type="Script" uid="uid://sqv0kyfpiyh5" path="res://addons/angin/definitions/graph/angin_graph_node_types_definition.gd" id="1_def"]
+[ext_resource type="Script" uid="uid://dj8ggii7q58yg" path="res://addons/angin/definitions/graph/angin_graph_node_type_definition.gd" id="2_type"]
+[ext_resource type="Script" uid="uid://b6vj1wwnaki8y" path="res://addons/angin/nodes/graph/angin_start_graph_node.gd" id="3_start"]
+[ext_resource type="Script" uid="uid://xpi8entolhav" path="res://addons/angin/nodes/graph/angin_action_graph_node.gd" id="4_action"]
+[ext_resource type="Script" uid="uid://bilqccntnksrx" path="res://addons/angin/nodes/graph/angin_scene_graph_node.gd" id="5_scene"]
+[ext_resource type="Script" uid="uid://dbstlqh3g0rhf" path="res://addons/angin/nodes/graph/angin_audio_graph_node.gd" id="6_audio"]
+[ext_resource type="Script" uid="uid://dfxbysgnjta6r" path="res://addons/angin/definitions/game/angin_first_person_definition.gd" id="6_jrut5"]
+[ext_resource type="Script" uid="uid://x18f810f6xj1" path="res://addons/angin/nodes/graph/angin_location_graph_node.gd" id="6_location"]
+[ext_resource type="Script" uid="uid://8mxb40ejxbhi" path="res://addons/angin/nodes/graph/angin_text_graph_node.gd" id="7_text"]
+[ext_resource type="Script" uid="uid://baw3tsttp04uc" path="res://addons/angin/definitions/game/angin_visual_novel_definition.gd" id="8_mwhuc"]
+[ext_resource type="Script" uid="uid://cor0qpjtyfyyq" path="res://addons/angin/nodes/graph/angin_end_graph_node.gd" id="9_mwhuc"]
+
+[sub_resource type="Resource" id="Resource_start"]
+script = ExtResource("2_type")
+id = &"start"
+display_name = "Start"
+node_script = ExtResource("3_start")
+default_title = "START"
+color = Color(0.29803923, 0.6862745, 0.3137255, 1)
+
+[sub_resource type="Resource" id="Resource_action"]
+script = ExtResource("2_type")
+id = &"action"
+display_name = "Action"
+node_script = ExtResource("4_action")
+
+[sub_resource type="Resource" id="Resource_scene"]
+script = ExtResource("2_type")
+id = &"scene"
+display_name = "Scene"
+node_script = ExtResource("5_scene")
+
+[sub_resource type="Resource" id="Resource_audio_passage"]
+script = ExtResource("2_type")
+id = &"audio_passage"
+display_name = "Audio"
+node_script = ExtResource("6_audio")
+default_title = "Audio #"
+color = Color(0.9529412, 0.60784316, 0.35686275, 1)
+
+[sub_resource type="Resource" id="Resource_text_passage"]
+script = ExtResource("2_type")
+id = &"text_passage"
+display_name = "Text"
+node_script = ExtResource("7_text")
+default_title = "Text #"
+color = Color(0.47058824, 0.72156864, 0.9019608, 1)
+
+[sub_resource type="Resource" id="Resource_x81sg"]
+resource_name = "ANginFirstPersonDefinition"
+script = ExtResource("6_jrut5")
+
+[sub_resource type="Resource" id="Resource_fp2d"]
+script = ExtResource("2_type")
+id = &"first_person_2d"
+display_name = "Position with directions"
+node_script = ExtResource("6_location")
+game_type_definition = SubResource("Resource_x81sg")
+default_title = "Pos #"
+color = Color(0.5529412, 0.64705884, 0.9529412, 1)
+
+[sub_resource type="Resource" id="Resource_bvvq6"]
+resource_name = "ANginVisualNovelDefinition"
+script = ExtResource("8_mwhuc")
+
+[sub_resource type="Resource" id="Resource_vn2d"]
+script = ExtResource("2_type")
+id = &"visual_novel_2d"
+display_name = "Location"
+node_script = ExtResource("6_location")
+game_type_definition = SubResource("Resource_bvvq6")
+color = Color(0.5568628, 0.9372549, 0.5921569, 1)
+
+[sub_resource type="Resource" id="Resource_kdgo3"]
+script = ExtResource("2_type")
+id = &"end"
+display_name = "End (change chapter)"
+node_script = ExtResource("9_mwhuc")
+default_title = "END"
+color = Color(1, 0.8392157, 0.47843137, 1)
+metadata/_custom_type_script = "uid://dj8ggii7q58yg"
+
+[resource]
+script = ExtResource("1_def")
+types = Array[ExtResource("2_type")]([SubResource("Resource_start"), SubResource("Resource_action"), SubResource("Resource_scene"), SubResource("Resource_audio_passage"), SubResource("Resource_text_passage"), SubResource("Resource_fp2d"), SubResource("Resource_vn2d"), SubResource("Resource_kdgo3")])

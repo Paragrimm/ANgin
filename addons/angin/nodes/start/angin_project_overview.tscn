@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://dk4qnwps7sy8r"]
+
+[ext_resource type="Script" uid="uid://g2xkl60gjg6v" path="res://addons/angin/nodes/start/angin_project_overview.gd" id="1_4vj5j"]
+
+[node name="ANginProjectOverview" type="VBoxContainer" unique_id=1150882788 node_paths=PackedStringArray("chapters_container", "button_new_chapter", "label_no_game_definition")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_4vj5j")
+chapters_container = NodePath("Chapters")
+button_new_chapter = NodePath("NewChapter")
+label_no_game_definition = NodePath("LabelNoGameDefinition")
+
+[node name="LabelNoGameDefinition" type="Label" parent="." unique_id=534200843]
+layout_mode = 2
+text = "No Game Definition configured.
+1. Create a Game Definition (Right-Click in FileSystem Dock (lower left in the default Godot layout) → Create New → Resource... → ANginGameDefinition)
+2. Settings (Cog icon in the upper right corner) → General → GameDefinition → Select Button → Select the previously created game definition resource."
+horizontal_alignment = 1
+
+[node name="Chapters" type="VBoxContainer" parent="." unique_id=340736158]
+layout_mode = 2
+
+[node name="NewChapter" type="Button" parent="." unique_id=988299654]
+layout_mode = 2
+visible = false
+text = "+ New Chapter"
+icon_alignment = 1

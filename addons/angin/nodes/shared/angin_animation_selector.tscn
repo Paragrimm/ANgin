@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bdcau3vo65ajk"]
+
+[ext_resource type="Script" uid="uid://g80750qwl44v" path="res://addons/angin/nodes/shared/angin_animation_selector.gd" id="1_8so2l"]
+
+[node name="AnimationSelector" type="HBoxContainer" unique_id=1074722065 node_paths=PackedStringArray("label", "_option_button_libraries", "_option_button_animations")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 31.0
+grow_horizontal = 2
+script = ExtResource("1_8so2l")
+label = NodePath("Label")
+_option_button_libraries = NodePath("Libraries")
+_option_button_animations = NodePath("Animations")
+
+[node name="Label" type="Label" parent="." unique_id=1801900112]
+layout_mode = 2
+text = "Animation:"
+
+[node name="Libraries" type="OptionButton" parent="." unique_id=250982260]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 3
+popup/item_0/text = "No Library"
+popup/item_0/id = 0
+popup/item_1/text = "Transition"
+popup/item_1/id = 1
+popup/item_2/text = "Overlay"
+popup/item_2/id = 2
+
+[node name="Animations" type="OptionButton" parent="." unique_id=551606765]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3

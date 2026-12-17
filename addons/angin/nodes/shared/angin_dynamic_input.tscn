@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://dl0wby73svoog"]
+
+[ext_resource type="Script" uid="uid://bw24koxn4m7kq" path="res://addons/angin/nodes/shared/angin_dynamic_input.gd" id="1_7leuw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7leuw"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="ANginDynamicInput" type="PanelContainer" node_paths=PackedStringArray("check_box", "spin_box", "line_edit")]
+offset_right = 24.0
+offset_bottom = 24.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7leuw")
+script = ExtResource("1_7leuw")
+check_box = NodePath("CheckBox")
+spin_box = NodePath("SpinBox")
+line_edit = NodePath("LineEdit")
+
+[node name="LineEdit" type="LineEdit" parent="."]
+visible = false
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="."]
+visible = false
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="."]
+visible = false
+layout_mode = 2

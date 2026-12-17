@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://te6otdg7tjje"]
+
+[ext_resource type="Script" uid="uid://dtaaojo4vcwb5" path="res://addons/angin/nodes/graph/angin_graph_edit.gd" id="1_xa1jp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25f28"]
+bg_color = Color(0, 0, 0, 0.2509804)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dj2gh"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="AnginGraphEdit" type="Control" unique_id=532466524 node_paths=PackedStringArray("_menu_context", "_graph_edit")]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+script = ExtResource("1_xa1jp")
+_menu_context = NodePath("GraphEdit/Context")
+_graph_edit = NodePath("GraphEdit")
+
+[node name="GraphEdit" type="GraphEdit" parent="." unique_id=1869966049]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_25f28")
+theme_override_styles/menu_panel = SubResource("StyleBoxFlat_dj2gh")
+connection_lines_curvature = 0.0
+
+[node name="Context" type="PopupMenu" parent="GraphEdit" unique_id=472933343]
+oversampling_override = 1.0
+position = Vector2i(352, 415)
+size = Vector2i(222, 116)
+min_size = Vector2i(202, 116)
+item_count = 6
+item_0/text = "Start"
+item_0/id = 0
+item_1/text = "Action"
+item_1/id = 1
+item_2/text = "Scene"
+item_2/id = 2
+item_3/text = "Position with directions"
+item_3/id = 3
+item_4/text = "Location"
+item_4/id = 4
+item_5/text = "End (change chapter)"
+item_5/id = 5

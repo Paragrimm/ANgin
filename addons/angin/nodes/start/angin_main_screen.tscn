@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dxbl74rgrmtgq"]
+
+[ext_resource type="Script" uid="uid://ggkbno0ygjh8" path="res://addons/angin/nodes/start/angin_main_screen.gd" id="1_yrrvj"]
+[ext_resource type="Script" uid="uid://c4ajibn4pv442" path="res://addons/angin/state_machines/angin_main_screen_state_machine.gd" id="2_q6hyd"]
+[ext_resource type="PackedScene" uid="uid://te6otdg7tjje" path="res://addons/angin/nodes/graph/angin_graph_edit.tscn" id="3_gltw0"]
+[ext_resource type="PackedScene" uid="uid://dk4qnwps7sy8r" path="res://addons/angin/nodes/start/angin_project_overview.tscn" id="3_p64cq"]
+[ext_resource type="Texture2D" uid="uid://q1d14k3m108o" path="res://addons/angin/_assets/Logo_512x512.svg" id="3_x8m1c"]
+[ext_resource type="PackedScene" uid="uid://dxfuw75bnsqva" path="res://addons/angin/nodes/preview/angin_preview.tscn" id="4_q6hyd"]
+[ext_resource type="PackedScene" uid="uid://dha243ai0gmr4" path="res://addons/angin/nodes/start/angin_header.tscn" id="6_header"]
+[ext_resource type="PackedScene" uid="uid://c37m17nh0wmip" path="res://addons/angin/nodes/start/angin_footer.tscn" id="7_hbkf8"]
+[ext_resource type="PackedScene" path="res://addons/angin/nodes/settings/angin_settings_view.tscn" id="8_settings"]
+[ext_resource type="PackedScene" path="res://addons/angin/nodes/start/angin_welcome_screen.tscn" id="9_welcome"]
+
+[node name="ANginMainScreen" type="VBoxContainer" unique_id=396484295 node_paths=PackedStringArray("container", "header", "footer")]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_yrrvj")
+container = NodePath("Container")
+header = NodePath("Header")
+footer = NodePath("Footer")
+
+[node name="Header" parent="." unique_id=1644073000 instance=ExtResource("6_header")]
+layout_mode = 2
+
+[node name="Container" type="PanelContainer" parent="." unique_id=21814358 node_paths=PackedStringArray("_main_screens")]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("2_q6hyd")
+_main_screens = {
+"ANginGraphEdit": NodePath("ANginGraphEdit"),
+"ANginPreview": NodePath("ANginPreview"),
+"ANginProjectOverview": NodePath("ANginProjectOverview"),
+"ANginSettingsView": NodePath("ANginSettingsView"),
+"ANginWelcomeScreen": NodePath("ANginWelcomeScreen")
+}
+
+[node name="ANginWelcomeScreen" parent="Container" unique_id=1051974023 instance=ExtResource("9_welcome")]
+visible = false
+layout_mode = 2
+
+[node name="ANginPreview" parent="Container" unique_id=1547192579 instance=ExtResource("4_q6hyd")]
+visible = false
+layout_mode = 2
+
+[node name="ANginGraphEdit" parent="Container" unique_id=1198766740 instance=ExtResource("3_gltw0")]
+visible = false
+layout_mode = 2
+
+[node name="ANginProjectOverview" parent="Container" unique_id=785715550 instance=ExtResource("3_p64cq")]
+layout_mode = 2
+
+[node name="ANginSettingsView" parent="Container" unique_id=1259539849 instance=ExtResource("8_settings")]
+visible = false
+layout_mode = 2
+
+[node name="Background" type="TextureRect" parent="Container" unique_id=2119964413]
+self_modulate = Color(1, 1, 1, 0.25098)
+show_behind_parent = true
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_x8m1c")
+stretch_mode = 3
+
+[node name="Footer" parent="." unique_id=1266066457 instance=ExtResource("7_hbkf8")]
+layout_mode = 2

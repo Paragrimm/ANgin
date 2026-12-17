@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/angin/nodes/shared/angin_rich_text_editor.gd" id="1_rte"]
+
+[node name="ANginRichTextEditor" type="VBoxContainer" node_paths=PackedStringArray("bold_button", "italic_button", "underline_button", "strikethrough_button", "link_button", "color_picker_button", "effects_option", "font_size_decrease_button", "font_size_label", "font_size_increase_button", "editor_font_size_decrease_button", "editor_font_size_label", "editor_font_size_increase_button", "text_edit")]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_rte")
+bold_button = NodePath("Toolbar/BoldButton")
+italic_button = NodePath("Toolbar/ItalicButton")
+underline_button = NodePath("Toolbar/UnderlineButton")
+strikethrough_button = NodePath("Toolbar/StrikethroughButton")
+color_picker_button = NodePath("Toolbar/ColorPickerButton")
+effects_option = NodePath("Toolbar/EffectsOption")
+font_size_decrease_button = NodePath("Toolbar/FontSizeBox/DecreaseButton")
+font_size_label = NodePath("Toolbar/FontSizeBox/FontSizeLabel")
+font_size_increase_button = NodePath("Toolbar/FontSizeBox/IncreaseButton")
+editor_font_size_decrease_button = NodePath("Toolbar/EditorFontSizeBox/DecreaseButton")
+editor_font_size_label = NodePath("Toolbar/EditorFontSizeBox/EditorFontSizeLabel")
+editor_font_size_increase_button = NodePath("Toolbar/EditorFontSizeBox/IncreaseButton")
+text_edit = NodePath("TextEdit")
+link_button = NodePath("Toolbar/LinkButton")
+
+[node name="Toolbar" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="BoldButton" type="Button" parent="Toolbar"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
+text = "B"
+flat = true
+tooltip_text = "Fett [b]"
+
+[node name="ItalicButton" type="Button" parent="Toolbar"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
+text = "I"
+flat = true
+tooltip_text = "Kursiv [i]"
+
+[node name="UnderlineButton" type="Button" parent="Toolbar"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
+text = "U"
+flat = true
+tooltip_text = "Unterstrichen [u]"
+
+[node name="StrikethroughButton" type="Button" parent="Toolbar"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
+text = "S"
+flat = true
+tooltip_text = "Durchgestrichen [s]"
+
+[node name="VSeparator" type="VSeparator" parent="Toolbar"]
+layout_mode = 2
+
+[node name="LinkButton" type="Button" parent="Toolbar"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
+flat = true
+tooltip_text = "Topic-Link einfügen [link=\"Ziel\"]Text[/link]"
+
+[node name="VSeparator5" type="VSeparator" parent="Toolbar"]
+layout_mode = 2
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="Toolbar"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+tooltip_text = "Textfarbe"
+text = "Farbe"
+
+[node name="VSeparator2" type="VSeparator" parent="Toolbar"]
+layout_mode = 2
+
+[node name="EffectsOption" type="OptionButton" parent="Toolbar"]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 0)
+tooltip_text = "Effekt anwenden"
+
+[node name="VSeparator3" type="VSeparator" parent="Toolbar"]
+layout_mode = 2
+
+[node name="FontSizeBox" type="HBoxContainer" parent="Toolbar"]
+layout_mode = 2
+tooltip_text = "BBCode Schriftgröße"
+
+[node name="DecreaseButton" type="Button" parent="Toolbar/FontSizeBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
+text = "-"
+flat = true
+tooltip_text = "Schriftgröße verkleinern (BBCode)"
+
+[node name="FontSizeLabel" type="Label" parent="Toolbar/FontSizeBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 0)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "16"
+
+[node name="IncreaseButton" type="Button" parent="Toolbar/FontSizeBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
+text = "+"
+flat = true
+tooltip_text = "Schriftgröße vergrößern (BBCode)"
+
+[node name="Spacer" type="Control" parent="Toolbar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VSeparator4" type="VSeparator" parent="Toolbar"]
+layout_mode = 2
+
+[node name="EditorFontSizeBox" type="HBoxContainer" parent="Toolbar"]
+layout_mode = 2
+tooltip_text = "Editor-Schriftgröße (nur Anzeige)"
+
+[node name="EditorLabel" type="Label" parent="Toolbar/EditorFontSizeBox"]
+layout_mode = 2
+text = "Aa"
+tooltip_text = "Editor-Schriftgröße anpassen"
+
+[node name="DecreaseButton" type="Button" parent="Toolbar/EditorFontSizeBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+text = "-"
+flat = true
+tooltip_text = "Editor-Schriftgröße verkleinern"
+
+[node name="EditorFontSizeLabel" type="Label" parent="Toolbar/EditorFontSizeBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 0)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "14"
+
+[node name="IncreaseButton" type="Button" parent="Toolbar/EditorFontSizeBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(24, 0)
+text = "+"
+flat = true
+tooltip_text = "Editor-Schriftgröße vergrößern"
+
+[node name="TextEdit" type="TextEdit" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 300)
+wrap_mode = 1

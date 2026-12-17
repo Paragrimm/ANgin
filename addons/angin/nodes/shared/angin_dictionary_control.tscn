@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://23is77xhy6xm"]
+
+[ext_resource type="Script" uid="uid://c7nkdcv6yiucs" path="res://addons/angin/nodes/shared/angin_dictionary_control.gd" id="1_q4i40"]
+
+[node name="ANginDictionaryControl" type="HBoxContainer"]
+script = ExtResource("1_q4i40")

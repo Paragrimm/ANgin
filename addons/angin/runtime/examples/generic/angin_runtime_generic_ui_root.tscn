@@ -1,0 +1,93 @@
+[gd_scene load_steps=5 format=3 uid="uid://dgenuiroots8r3"]
+
+[ext_resource type="Script" path="res://addons/angin/runtime/examples/generic/angin_runtime_generic_ui_root.gd" id="1_root"]
+[ext_resource type="Script" uid="uid://coc07fy13qlo2" path="res://addons/angin/runtime/angin_runtime_text_feed_panel.gd" id="2_feed"]
+[ext_resource type="Script" uid="uid://bu3dno2h4gy3r" path="res://addons/angin/runtime/angin_choice_panel.gd" id="3_choice"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0, 0, 0, 0.7)
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="ANginRuntimeGenericUiRoot" type="Control" node_paths=PackedStringArray("_background", "_text_feed_panel", "_choice_panel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_root")
+_background = NodePath("Background")
+_text_feed_panel = NodePath("Dialog/TextFeed")
+_choice_panel = NodePath("Dialog/ChoicePanel")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dialog" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -340.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="TextFeed" type="PanelContainer" parent="Dialog" node_paths=PackedStringArray("_feed_scroll", "_feed_container")]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+script = ExtResource("2_feed")
+_feed_scroll = NodePath("FeedScroll")
+_feed_container = NodePath("FeedScroll/FeedContainer")
+
+[node name="FeedScroll" type="ScrollContainer" parent="Dialog/TextFeed"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="FeedContainer" type="VBoxContainer" parent="Dialog/TextFeed/FeedScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="ChoicePanel" type="PanelContainer" parent="Dialog" node_paths=PackedStringArray("_choices_container", "_choices_empty_label")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+script = ExtResource("3_choice")
+_choices_container = NodePath("ChoicesContainer")
+_choices_empty_label = NodePath("ChoicesContainer/EmptyLabel")
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="Dialog/ChoicePanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="EmptyLabel" type="Label" parent="Dialog/ChoicePanel/ChoicesContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "AWAITING INPUT"
+horizontal_alignment = 1

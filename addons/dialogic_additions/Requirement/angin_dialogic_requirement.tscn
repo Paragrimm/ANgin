@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3 uid="uid://b348huankdhgm"]
+
+[ext_resource type="Script" uid="uid://d2wl8rrqklbk2" path="res://addons/dialogic_additions/Requirement/angin_dialogic_requirement.gd" id="1_nb07m"]
+[ext_resource type="PackedScene" uid="uid://cp5cbfns0ibfp" path="res://addons/angin/nodes/requirements/angin_requirement.tscn" id="2_k32nf"]
+
+[sub_resource type="DPITexture" id="DPITexture_nb07m"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#e0e0e0\" d=\"M5 8a4 4 0 1 1 4 4v2a6 6 0 1 0-6-6H1l3 4 3-4z\"/></svg>
+"
+color_map = {
+Color(1, 0.37254903, 0.37254903, 1): Color(1, 0.47, 0.42, 1),
+Color(0.37254903, 1, 0.5921569, 1): Color(0.45, 0.95, 0.5, 1),
+Color(1, 0.8666667, 0.39607844, 1): Color(1, 0.87, 0.4, 1)
+}
+
+[node name="ANginDialogicRequirement" type="HBoxContainer" node_paths=PackedStringArray("requirement", "label_info", "button_reload")]
+offset_right = 423.0
+offset_bottom = 31.0
+script = ExtResource("1_nb07m")
+requirement = NodePath("ANginRequirement")
+label_info = NodePath("InfoLabel")
+button_reload = NodePath("Reload")
+
+[node name="ANginRequirement" parent="." instance=ExtResource("2_k32nf")]
+layout_mode = 2
+deletable = false
+
+[node name="InfoLabel" type="Label" parent="."]
+visible = false
+layout_mode = 2
+text = "No Game Definition loaded!"
+
+[node name="Reload" type="Button" parent="."]
+layout_mode = 2
+icon = SubResource("DPITexture_nb07m")

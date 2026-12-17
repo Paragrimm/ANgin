@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://crnjki4m31qi3"]
+
+[ext_resource type="Script" uid="uid://wkh0pk4lhon7" path="res://addons/angin/nodes/shared/angin_scene_selector.gd" id="1_02oc7"]
+[ext_resource type="PackedScene" uid="uid://dp3krow7d8sb" path="res://addons/angin/nodes/shared/angin_selector.tscn" id="1_hr8uw"]
+
+[node name="ANginSceneSelector" type="VBoxContainer" node_paths=PackedStringArray("selector")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_02oc7")
+selector = NodePath("ANginSelector")
+
+[node name="ANginSelector" parent="." instance=ExtResource("1_hr8uw")]
+layout_mode = 2

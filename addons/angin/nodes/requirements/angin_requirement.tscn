@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://cp5cbfns0ibfp"]
+
+[ext_resource type="Script" uid="uid://bqfpbigwqep23" path="res://addons/angin/nodes/requirements/angin_requirement.gd" id="1_5v13u"]
+[ext_resource type="PackedScene" uid="uid://23is77xhy6xm" path="res://addons/angin/nodes/shared/angin_dictionary_control.tscn" id="2_owhil"]
+[ext_resource type="PackedScene" uid="uid://dl0wby73svoog" path="res://addons/angin/nodes/shared/angin_dynamic_input.tscn" id="3_gjiej"]
+
+[sub_resource type="DPITexture" id="DPITexture_gjiej"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#e0e0e0\" d=\"m5 1v1h-4v2h14v-2h-4v-1zm-3 4v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8zm1 2h2v6h-2zm4 0h2v6h-2zm4 0h2v6h-2z\"/></svg>
+"
+color_map = {
+Color(1, 0.37254903, 0.37254903, 1): Color(1, 0.47, 0.42, 1),
+Color(0.37254903, 1, 0.5921569, 1): Color(0.45, 0.95, 0.5, 1),
+Color(1, 0.8666667, 0.39607844, 1): Color(1, 0.87, 0.4, 1)
+}
+
+[node name="ANginRequirement" type="HBoxContainer" node_paths=PackedStringArray("dictionary_control", "button_operators", "button_remove", "dynamic_input")]
+script = ExtResource("1_5v13u")
+dictionary_control = NodePath("ANginDictionaryControl")
+button_operators = NodePath("Operators")
+button_remove = NodePath("RemoveButton")
+dynamic_input = NodePath("ANginDynamicInput")
+
+[node name="ANginDictionaryControl" parent="." instance=ExtResource("2_owhil")]
+layout_mode = 2
+
+[node name="Operators" type="OptionButton" parent="."]
+layout_mode = 2
+disabled = true
+
+[node name="ANginDynamicInput" parent="." instance=ExtResource("3_gjiej")]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+
+[node name="RemoveButton" type="Button" parent="."]
+layout_mode = 2
+icon = SubResource("DPITexture_gjiej")
+flat = true

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://chax7qv83f8fk"]
+
+[ext_resource type="Script" path="res://addons/angin/nodes/preview/angin_hotspot_sequence_step.gd" id="1_6n1l7"]
+[ext_resource type="PackedScene" uid="uid://bdcau3vo65ajk" path="res://addons/angin/nodes/shared/angin_animation_selector.tscn" id="3_bdcau"]
+[ext_resource type="PackedScene" uid="uid://ehed1rvmn68d" path="res://addons/angin/nodes/effects/angin_effects_selector.tscn" id="4_psd4w"]
+
+[node name="ANginHotspotSequenceStep" type="VBoxContainer" node_paths=PackedStringArray("collapsible_container", "line_edit_name", "spin_wait_seconds", "check_custom_wait", "animation_selector", "button_move_up", "button_move_down", "button_remove", "effects_selector")]
+size_flags_horizontal = 3
+script = ExtResource("1_6n1l7")
+collapsible_container = NodePath("Collapsible")
+line_edit_name = NodePath("Collapsible/Content/MetaGrid/NameValue")
+spin_wait_seconds = NodePath("Collapsible/Content/MetaGrid/WaitSecondsContainer/WaitSecondsValue")
+check_custom_wait = NodePath("Collapsible/Content/MetaGrid/WaitSecondsContainer/WaitSecondsCustom")
+animation_selector = NodePath("Collapsible/Content/AnimationSelector")
+button_move_up = NodePath("Collapsible/Content/Toolbar/MoveUp")
+button_move_down = NodePath("Collapsible/Content/Toolbar/MoveDown")
+button_remove = NodePath("Collapsible/Content/Toolbar/Remove")
+effects_selector = NodePath("Collapsible/Content/EffectsSelector")
+
+[node name="Collapsible" type="FoldableContainer" parent="."]
+title = "Step"
+folded = false
+
+[node name="Content" type="VBoxContainer" parent="Collapsible"]
+layout_mode = 2
+
+[node name="Toolbar" type="HBoxContainer" parent="Collapsible/Content"]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="Collapsible/Content/Toolbar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MoveUp" type="Button" parent="Collapsible/Content/Toolbar"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+flat = true
+
+[node name="MoveDown" type="Button" parent="Collapsible/Content/Toolbar"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+flat = true
+
+[node name="Remove" type="Button" parent="Collapsible/Content/Toolbar"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+flat = true
+
+[node name="MetaGrid" type="GridContainer" parent="Collapsible/Content"]
+layout_mode = 2
+columns = 2
+
+[node name="NameLabel" type="Label" parent="Collapsible/Content/MetaGrid"]
+layout_mode = 2
+text = "Name"
+
+[node name="NameValue" type="LineEdit" parent="Collapsible/Content/MetaGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Step Name"
+
+[node name="WaitSecondsLabel" type="Label" parent="Collapsible/Content/MetaGrid"]
+layout_mode = 2
+text = "Wait Seconds"
+
+[node name="WaitSecondsContainer" type="HBoxContainer" parent="Collapsible/Content/MetaGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WaitSecondsValue" type="SpinBox" parent="Collapsible/Content/MetaGrid/WaitSecondsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+step = 0.05
+
+[node name="WaitSecondsCustom" type="CheckBox" parent="Collapsible/Content/MetaGrid/WaitSecondsContainer"]
+visible = false
+layout_mode = 2
+text = "Custom"
+
+[node name="AnimationSelector" parent="Collapsible/Content" instance=ExtResource("3_bdcau")]
+layout_mode = 2
+
+[node name="EffectsSelector" parent="Collapsible/Content" instance=ExtResource("4_psd4w")]
+layout_mode = 2

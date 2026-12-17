@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bk2e5ou1aoyly"]
+
+[ext_resource type="Script" uid="uid://x18f810f6xj1" path="res://addons/angin/nodes/graph/angin_location_graph_node.gd" id="1_27e5w"]
+
+[node name="ANginLocationGraphNode" type="GraphNode" unique_id=1194062150]
+offset_right = 320.0
+offset_bottom = 55.0
+size_flags_vertical = 2
+script = ExtResource("1_27e5w")
+metadata/_custom_type_script = "uid://x18f810f6xj1"

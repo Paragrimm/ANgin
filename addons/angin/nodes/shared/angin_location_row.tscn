@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://chhrjh2sawesg"]
+
+[ext_resource type="Script" uid="uid://cwr8tjte7emfk" path="res://addons/angin/nodes/shared/angin_location_row.gd" id="1_xkmig"]
+[ext_resource type="Texture2D" uid="uid://c1uy7hby34xqe" path="res://addons/angin/_assets/No-IMG.png" id="2_vpsea"]
+[ext_resource type="Texture2D" uid="uid://wvu40saidphk" path="res://addons/angin/_assets/No-IMG-hover.png" id="3_x37ru"]
+
+[node name="ANginLocationRow" type="HBoxContainer" unique_id=1349911969 node_paths=PackedStringArray("texture_button")]
+size_flags_horizontal = 3
+size_flags_vertical = 0
+script = ExtResource("1_xkmig")
+texture_button = NodePath("TextureButton")
+
+[node name="ColorPicker" type="ColorPickerButton" parent="." unique_id=1926590744]
+visible = false
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+text = "SET COLOR"
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1086797840]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_vpsea")
+texture_hover = ExtResource("3_x37ru")
+stretch_mode = 0

@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwl8nhgvf3l2i"]
+
+[ext_resource type="Script" uid="uid://xpi8entolhav" path="res://addons/angin/nodes/graph/angin_action_graph_node.gd" id="1_gy3a5"]
+[ext_resource type="PackedScene" uid="uid://bdcau3vo65ajk" path="res://addons/angin/nodes/shared/angin_animation_selector.tscn" id="2_qeekq"]
+
+[node name="AnginActionGraphNode" type="GraphNode" node_paths=PackedStringArray("_animation_selector")]
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = false
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+script = ExtResource("1_gy3a5")
+_animation_selector = NodePath("AnimationSelector")
+metadata/_custom_type_script = "uid://xpi8entolhav"
+
+[node name="AnimationSelector" parent="." instance=ExtResource("2_qeekq")]
+layout_mode = 2

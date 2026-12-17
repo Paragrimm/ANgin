@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dha243ai0gmr4"]
+
+[ext_resource type="Script" uid="uid://dt3m75okxy7un" path="res://addons/angin/nodes/start/angin_header.gd" id="1_header"]
+[ext_resource type="Script" path="res://addons/angin/nodes/start/angin_breadcrumb.gd" id="2_breadcrumb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.2509804)
+
+[node name="Header" type="PanelContainer" node_paths=PackedStringArray("container", "breadcrumb", "button_settings")]
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 30)
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+script = ExtResource("1_header")
+container = NodePath("HBoxContainer")
+breadcrumb = NodePath("HBoxContainer/Breadcrumb")
+button_settings = NodePath("HBoxContainer/Settings")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Breadcrumb" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_breadcrumb")
+
+[node name="Settings" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+flat = true

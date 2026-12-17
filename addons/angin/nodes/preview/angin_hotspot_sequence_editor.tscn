@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cdses3an8vys"]
+
+[ext_resource type="Script" path="res://addons/angin/nodes/preview/angin_hotspot_sequence_editor.gd" id="1_c1tu4"]
+
+[node name="ANginHotspotSequenceEditor" type="VBoxContainer" node_paths=PackedStringArray("button_add_step", "collapsible_steps", "steps_container", "label_empty_steps")]
+script = ExtResource("1_c1tu4")
+button_add_step = NodePath("AddStepButton")
+collapsible_steps = NodePath("StepsCollapsible")
+steps_container = NodePath("StepsCollapsible/Content/StepsContainer")
+label_empty_steps = NodePath("StepsCollapsible/Content/EmptySteps")
+
+[node name="AddStepButton" type="Button" parent="."]
+layout_mode = 2
+text = "Add Step"
+
+[node name="StepsCollapsible" type="FoldableContainer" parent="."]
+title = "Steps"
+folded = false
+
+[node name="Content" type="VBoxContainer" parent="StepsCollapsible"]
+layout_mode = 2
+
+[node name="EmptySteps" type="Label" parent="StepsCollapsible/Content"]
+layout_mode = 2
+text = "No steps defined."
+
+[node name="StepsContainer" type="VBoxContainer" parent="StepsCollapsible/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
